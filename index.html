@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estacionamento ACME</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <div class="header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="navbar-brand mb-0">Estacionamento ACME</h1>
+                <div id="current-date" class="fs-5"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card stats-card">
+                    <div class="stats-number" id="total-veiculos">0</div>
+                    <div class="stats-label">Veículos Cadastrados</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card stats-card">
+                    <div class="stats-number" id="estadias-ativas">0</div>
+                    <div class="stats-label">Estadias Ativas</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card stats-card">
+                    <div class="stats-number" id="faturamento-hoje">R$ 0,00</div>
+                    <div class="stats-label">Faturamento de Hoje</div>
+                </div>
+            </div>
+        </div>
+
+        <ul class="nav nav-tabs mb-4" id="mainTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="veiculos-tab" data-bs-toggle="tab" data-bs-target="#veiculos" type="button" role="tab">Veículos</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="estadias-tab" data-bs-toggle="tab" data-bs-target="#estadias" type="button" role="tab">Estadias</button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="mainTabsContent">
+            
+            <div class="tab-pane fade show active" id="veiculos" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="section-title">Gestão de Veículos</h2>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#veiculoModal">
+                        <i class="bi bi-plus-circle"></i> Novo Veículo
+                    </button>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" id="search-veiculo" class="form-control" placeholder="Buscar veículo por placa...">
+                            <button class="btn btn-outline-secondary" type="button" id="btn-buscar-veiculo">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Placa</th>
+                                <th>Proprietário</th>
+                                <th>Modelo</th>
+                                <th>Marca</th>
+                                <th>Tipo</th>
+                                <th>Telefone</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="veiculos-table-body">
+                            <!-- Os veículos serão carregados aqui -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="estadias" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="section-title">Controle de Estadias</h2>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#estadiaModal">
+                        <i class="bi bi-plus-circle"></i> Nova Entrada
+                    </button>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" id="search-estadia" class="form-control" placeholder="Buscar estadia por placa...">
+                            <button class="btn btn-outline-secondary" type="button" id="btn-buscar-estadia">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <div class="form-check form-switch d-inline-block me-3">
+                            <input class="form-check-input" type="checkbox" id="filter-ativas" checked>
+                            <label class="form-check-label" for="filter-ativas">Mostrar apenas ativas</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Placa</th>
+                                <th>Entrada</th>
+                                <th>Saída</th>
+                                <th>Valor Hora</th>
+                                <th>Valor Total</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="estadias-table-body">
+                            <!-- As estadias serão carregadas aqui -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Veículos -->
+    <div class="modal fade" id="veiculoModal" tabindex="-1" aria-labelledby="veiculoModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="veiculoModalLabel">Novo Veículo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="veiculoForm">
+                        <input type="hidden" id="veiculo-id">
+                        <div class="mb-3">
+                            <label for="placa" class="form-label">Placa *</label>
+                            <input type="text" class="form-control" id="placa" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="proprietario" class="form-label">Proprietário *</label>
+                            <input type="text" class="form-control" id="proprietario" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="modelo" class="form-label">Modelo *</label>
+                            <input type="text" class="form-control" id="modelo" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="marca" class="form-label">Marca *</label>
+                            <input type="text" class="form-control" id="marca" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="tipo" class="form-label">Tipo *</label>
+                            <select class="form-select" id="tipo" required>
+                                <option value="">Selecione...</option>
+                                <option value="CARRO">Carro</option>
+                                <option value="MOTO">Moto</option>
+                                <option value="VAN">Van</option>
+                                <option value="CAMINHAO">Caminhão</option>
+                                <option value="ONIBUS">Ônibus</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cor" class="form-label">Cor</label>
+                            <input type="text" class="form-control" id="cor">
+                        </div>
+                        <div class="mb-3">
+                            <label for="ano" class="form-label">Ano</label>
+                            <input type="number" class="form-control" id="ano" min="1900" max="2099">
+                        </div>
+                        <div class="mb-3">
+                            <label for="telefone" class="form-label">Telefone *</label>
+                            <input type="text" class="form-control" id="telefone" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btn-salvar-veiculo">Salvar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Estadias -->
+    <div class="modal fade" id="estadiaModal" tabindex="-1" aria-labelledby="estadiaModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="estadiaModalLabel">Nova Estadia</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="estadiaForm">
+                        <input type="hidden" id="estadia-id">
+                        <div class="mb-3">
+                            <label for="estadia-placa" class="form-label">Placa do Veículo *</label>
+                            <input type="text" class="form-control" id="estadia-placa" required>
+                            <div class="form-text">Digite a placa ou selecione um veículo cadastrado</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="valor-hora" class="form-label">Valor por Hora (R$) *</label>
+                            <input type="number" class="form-control" id="valor-hora" step="0.01" min="0" required>
+                        </div>
+                        <div class="mb-3" id="saida-container" style="display: none;">
+                            <label for="saida" class="form-label">Data/Hora de Saída</label>
+                            <input type="datetime-local" class="form-control" id="saida">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btn-salvar-estadia">Registrar Entrada</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast para notificações -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <strong class="me-auto">Estacionamento ACME</strong>
+                <small>Agora</small>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toast-message">
+                Operação realizada com sucesso!
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
